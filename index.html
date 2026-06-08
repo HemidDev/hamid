@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Super Modern Yay Əyləncə Kompleksi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Outfit for premium look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (Modern icon library) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .font-display {
+            font-family: 'Outfit', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9;
+        }
+        /* Glassmorphism custom rules */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card-dark {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* Pulsing & animated waves */
+        @keyframes wave {
+            0%, 100% { transform: translateY(0) scaleY(1); }
+            50% { transform: translateY(-10px) scaleY(1.05); }
+        }
+        .wave-bg {
+            animation: wave 8s ease-in-out infinite;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        summerCyan: '#06b6d4',
+                        summerTeal: '#0d9488',
+                        summerCoral: '#f97316',
+                        summerDark: '#0b1329',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-summerDark text-slate-100 overflow-x-hidden">
+
+    <!-- Naviqasiya Paneli -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-summerDark/80 backdrop-blur-lg border-b border-white/5">
+        <div class="max-w-7-xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-400 to-orange-400 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                    <i data-lucide="waves" class="text-white w-6 h-6 animate-pulse"></i>
+                </div>
+                <span class="text-2xl font-extrabold font-display bg-gradient-to-r from-cyan-400 via-teal-300 to-orange-400 bg-clip-text text-transparent">AURA</span>
+            </a>
+
+            <!-- Nav Links (Desktop) -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-cyan-400 transition-colors">Haqqımızda</a>
+                <a href="#map" class="hover:text-cyan-400 transition-colors">İnteraktiv Xəritə</a>
+                <a href="#live" class="hover:text-cyan-400 transition-colors">Canlı Panel</a>
+                <a href="#cafe" class="hover:text-cyan-400 transition-colors">Sunset Kafe</a>
+                <a href="#tickets" class="hover:text-cyan-400 transition-colors">Biletlər</a>
+            </nav>
+
+            <!-- CTA & Mobile Menu Toggle -->
+            <div class="flex items-center space-x-4">
+                <a href="#tickets" class="hidden sm:inline-flex items-center space-x-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-white font-bold transition-all duration-300 transform hover:scale-[1.03] shadow-lg shadow-cyan-500/25">
+                    <i data-lucide="ticket" class="w-4 h-4"></i>
+                    <span>Bilet Al</span>
+                </a>
+                <button id="menuBtn" class="md:hidden text-white hover:text-cyan-400 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobileMenu" class="hidden md:hidden bg-summerDark/95 border-b border-white/10 px-6 py-4 space-y-4">
+            <a href="#about" class="block text-slate-300 hover:text-cyan-400 py-2">Haqqımızda</a>
+            <a href="#map" class="block text-slate-300 hover:text-cyan-400 py-2">İnteraktiv Xəritə</a>
+            <a href="#live" class="block text-slate-300 hover:text-cyan-400 py-2">Canlı Panel</a>
+            <a href="#cafe" class="block text-slate-300 hover:text-cyan-400 py-2">Sunset Kafe</a>
+            <a href="#tickets" class="block text-white bg-gradient-to-r from-cyan-500 to-teal-500 text-center py-2.5 rounded-xl font-bold">Bilet Al</a>
+        </div>
+    </header>
+
+    <!-- Hero (Giriş) Bölməsi -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden">
+        <!-- Background Ornaments / Gradients -->
+        <div class="absolute inset-0 bg-radial-at-t from-cyan-950/40 via-summerDark to-summerDark"></div>
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px]"></div>
+        <div class="absolute top-1/2 -left-40 w-96 h-96 bg-orange-500/10 rounded-full blur-[120px]"></div>
+
+        <!-- Custom Waves Animation Layer -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-[150px] wave-bg" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,57.05,18.3,90.22,27.06,183.18,51.64,263.34,64.24,321.39,56.44Z" fill="#0f172a" opacity="0.4"></path>
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,57.05,18.3,90.22,27.06,183.18,51.64,263.34,64.24,321.39,56.44Z" fill="#0b1329"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
+            <!-- Left Side Content -->
+            <div class="space-y-8 text-center lg:text-left">
+                <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-cyan-400 text-sm font-semibold tracking-wide uppercase">
+                    <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-ping"></span>
+                    <span>Xəzərin Ən Böyük Əyləncə Mərkəzi</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-6xl font-extrabold font-display leading-[1.1] text-white">
+                    Yayın Ən Coşğulu <br>
+                    <span class="bg-gradient-to-r from-cyan-400 via-teal-300 to-orange-400 bg-clip-text text-transparent">Enerjisini Hiss Et!</span>
+                </h1>
+
+                <p class="text-slate-300 text-lg max-w-xl mx-auto lg:mx-0">
+                    Nəhəng sürüşmələr, kristal təmizliyində infinity hovuzlar, dəniz mənzərəli premium kafelər və unudulmaz çimərlik partiləri ilə yayın dadını AURA-da çıxarın!
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                    <a href="#tickets" class="inline-flex items-center justify-center space-x-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-teal-500 to-orange-500 hover:opacity-90 font-bold text-white text-lg shadow-xl shadow-cyan-500/20 transition-all transform hover:scale-[1.03]">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        <span>İndi Rezerv Et</span>
+                    </a>
+                    <a href="#map" class="inline-flex items-center justify-center space-x-2 px-8 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 font-semibold text-white text-lg transition-all">
+                        <i data-lucide="compass" class="w-5 h-5 text-cyan-400"></i>
+                        <span>Kəşf Et</span>
+                    </a>
+                </div>
+
+                <!-- Stats counters -->
+                <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-md mx-auto lg:mx-0">
+                    <div>
+                        <div class="text-3xl font-extrabold font-display text-white">12+</div>
+                        <div class="text-xs text-slate-400 uppercase tracking-wider">Ekstrim Sürüşmə</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-extrabold font-display text-white">5</div>
+                        <div class="text-xs text-slate-400 uppercase tracking-wider">Möhtəşəm Hovuz</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-extrabold font-display text-white">24/7</div>
+                        <div class="text-xs text-slate-400 uppercase tracking-wider">Təhlükəsizlik</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side Interactive Visual -->
+            <div class="relative flex justify-center">
+                <!-- Floating Card Frame -->
+                <div class="relative w-full max-w-md p-6 rounded-3xl glass-card overflow-hidden shadow-2xl">
+                    <img id="heroImage" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Aquapark" class="w-full h-80 object-cover rounded-2xl shadow-inner mb-6 transition-all duration-500 ease-in-out">
+                    
+                    <!-- Content changer slider dynamic element -->
+                    <div class="flex justify-between items-center bg-summerDark/50 p-4 rounded-2xl border border-white/5">
+                        <div>
+                            <h4 id="heroSlideTitle" class="font-bold text-white text-lg">VIP Infinity Pool</h4>
+                            <p id="heroSlideDesc" class="text-xs text-slate-400">Dənizlə birləşən hovuz həzzi</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="prevHeroSlide()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white transition-all">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="nextHeroSlide()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white transition-all">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Overlay decorative badge -->
+                    <div class="absolute top-10 right-10 px-4 py-2 rounded-xl bg-orange-500 text-white font-bold text-xs flex items-center space-x-1 shadow-lg animate-bounce">
+                        <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+                        <span>YENİ SEZON</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İnteraktiv Xəritə & Atraksionlar Bölməsi -->
+    <section id="map" class="py-24 bg-slate-950/40 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-display bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent">İnteraktiv Zona Xəritəsi</h2>
+                <p class="text-slate-400">
+                    AURA-nın möhtəşəm dənizkənarı sahəsini rəqəmsal xəritədə araşdırın və hər bir zonada sizi hansı sürprizlərin gözlədiyini öncədən görün.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+                <!-- Map Sidebar Navigation -->
+                <div class="lg:col-span-4 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <h3 class="text-xl font-bold text-white mb-2">Zonaları Seçin:</h3>
+                        
+                        <!-- Zone 1 -->
+                        <button onclick="selectZone('aquapark')" id="btn-aquapark" class="zone-btn w-full flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 bg-gradient-to-r from-cyan-500/10 to-transparent border-cyan-500/30 text-white">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                                    <i data-lucide="waves" class="w-5 h-5"></i>
+                                </div>
+                                <div class="text-left">
+                                    <div class="font-bold text-sm">Nəhəng Aquapark</div>
+                                    <div class="text-xs text-slate-400">Crazy Slides & Kids Zone</div>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+
+                        <!-- Zone 2 -->
+                        <button onclick="selectZone('pools')" id="btn-pools" class="zone-btn w-full flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 bg-white/5 border-white/5 hover:border-white/10 text-slate-300">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-teal-500/20 flex items-center justify-center text-teal-400">
+                                    <i data-lucide="droplets" class="w-5 h-5"></i>
+                                </div>
+                                <div class="text-left">
+                                    <div class="font-bold text-sm">Infinity Pools</div>
+                                    <div class="text-xs text-slate-400">VIP istirahət və Musiqi</div>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+
+                        <!-- Zone 3 -->
+                        <button onclick="selectZone('cafe')" id="btn-cafe" class="zone-btn w-full flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 bg-white/5 border-white/5 hover:border-white/10 text-slate-300">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center text-orange-400">
+                                    <i data-lucide="utensils-crossneyed" class="w-5 h-5"></i>
+                                </div>
+                                <div class="text-left">
+                                    <div class="font-bold text-sm">Sunset Kafe & Bar</div>
+                                    <div class="text-xs text-slate-400">Eksklüziv yay menyusu</div>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+
+                        <!-- Zone 4 -->
+                        <button onclick="selectZone('beach')" id="btn-beach" class="zone-btn w-full flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 bg-white/5 border-white/5 hover:border-white/10 text-slate-300">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400">
+                                    <i data-lucide="palmtree" class="w-5 h-5"></i>
+                                </div>
+                                <div class="text-left">
+                                    <div class="font-bold text-sm">Qızıl Çimərlik</div>
+                                    <div class="text-xs text-slate-400">Su idmanları və Voleybol</div>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Quick Action Card -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-tr from-cyan-900/40 to-teal-900/40 border border-cyan-500/20">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <i data-lucide="shield-check" class="text-cyan-400 w-6 h-6"></i>
+                            <h4 class="font-bold text-white text-sm">Hər Şey Daxil Təhlükəsizlik</h4>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Bütün ərazidə sertifikatlı xilasedicilər, peşəkar həkim xidməti və uşaqlar üçün xüsusi nəzarət mövcuddur.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Map Visual Box -->
+                <div class="lg:col-span-8 flex flex-col justify-between glass-card p-6 rounded-3xl relative">
+                    <!-- Virtual Map Screen (Custom designed vector visualization) -->
+                    <div class="relative w-full h-[380px] bg-slate-900 rounded-2xl overflow-hidden border border-white/5 flex items-center justify-center">
+                        
+                        <!-- Map Sea BG -->
+                        <div class="absolute inset-0 bg-gradient-to-b from-cyan-950 to-emerald-950 opacity-40"></div>
+                        
+                        <!-- Custom Beachline graphics -->
+                        <div class="absolute bottom-0 left-0 right-0 h-1/3 bg-amber-900/20 border-t border-amber-500/20 flex items-center justify-center">
+                            <span class="text-amber-500/20 font-bold tracking-[1em] text-sm uppercase">QUM SAHİLİ</span>
+                        </div>
+
+                        <!-- Stylized Map Coordinates & Hotspots -->
+                        <div class="absolute inset-0 p-8 flex flex-col justify-between">
+                            <div class="flex justify-between items-start">
+                                <span class="text-[10px] text-slate-500 font-mono tracking-wider">SEC_01 // AURA_COMPLEX</span>
+                                <span class="text-[10px] text-slate-500 font-mono tracking-wider">40°22'N 49°53'E</span>
+                            </div>
+                            <div class="flex justify-between items-end">
+                                <span class="text-xs text-slate-500">Aura Resort Map v2.6</span>
+                                <div class="flex space-x-1 items-center">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    <span class="text-xs text-emerald-400 font-mono">MAP OK</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hotspots Elements -->
+                        <!-- Hotspot: Aquapark -->
+                        <div id="hotspot-aquapark" class="absolute top-[25%] left-[25%] -translate-x-1/2 -translate-y-1/2 transition-all duration-300 z-10 scale-110">
+                            <div class="relative flex items-center justify-center">
+                                <div class="absolute w-12 h-12 rounded-full bg-cyan-500/30 animate-ping"></div>
+                                <button onclick="selectZone('aquapark')" class="w-10 h-10 rounded-full bg-cyan-500 border-2 border-white flex items-center justify-center shadow-lg text-white">
+                                    <i data-lucide="waves" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hotspot: Pools -->
+                        <div id="hotspot-pools" class="absolute top-[35%] left-[70%] -translate-x-1/2 -translate-y-1/2 transition-all duration-300 z-10">
+                            <div class="relative flex items-center justify-center">
+                                <div class="absolute w-12 h-12 rounded-full bg-teal-500/30 animate-ping"></div>
+                                <button onclick="selectZone('pools')" class="w-10 h-10 rounded-full bg-teal-500 border-2 border-white flex items-center justify-center shadow-lg text-white">
+                                    <i data-lucide="droplets" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hotspot: Cafe -->
+                        <div id="hotspot-cafe" class="absolute top-[65%] left-[45%] -translate-x-1/2 -translate-y-1/2 transition-all duration-300 z-10">
+                            <div class="relative flex items-center justify-center">
+                                <div class="absolute w-12 h-12 rounded-full bg-orange-500/30 animate-ping"></div>
+                                <button onclick="selectZone('cafe')" class="w-10 h-10 rounded-full bg-orange-500 border-2 border-white flex items-center justify-center shadow-lg text-white">
+                                    <i data-lucide="coffee" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hotspot: Beach -->
+                        <div id="hotspot-beach" class="absolute top-[75%] left-[80%] -translate-x-1/2 -translate-y-1/2 transition-all duration-300 z-10">
+                            <div class="relative flex items-center justify-center">
+                                <div class="absolute w-12 h-12 rounded-full bg-amber-500/30 animate-ping"></div>
+                                <button onclick="selectZone('beach')" class="w-10 h-10 rounded-full bg-amber-500 border-2 border-white flex items-center justify-center shadow-lg text-white">
+                                    <i data-lucide="palmtree" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Stylized Map Grid Overlay -->
+                        <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
+                    </div>
+
+                    <!-- Dynamic Details Panel below Map -->
+                    <div class="mt-6 p-5 rounded-2xl bg-white/5 border border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <div class="space-y-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs uppercase tracking-wider text-cyan-400 font-bold" id="mapZoneBadge">Aquapark</span>
+                                <span class="text-slate-400 text-xs">| Aktiv Zona</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-white" id="mapZoneTitle">Crazy Slides & Uşaq Aləmi</h4>
+                            <p class="text-sm text-slate-300" id="mapZoneDesc">Adrenalin sevərlər üçün "Kamikaze" sürüşməsi, həmçinin uşaqlar üçün mini dəniz qəsri.</p>
+                        </div>
+                        <div class="flex space-x-2 flex-shrink-0">
+                            <div class="px-4 py-2 bg-slate-800 rounded-xl text-center">
+                                <div class="text-xs text-slate-400">Tutum</div>
+                                <div class="font-bold text-white text-sm" id="mapZoneCapacity">1200 nəfər</div>
+                            </div>
+                            <div class="px-4 py-2 bg-slate-800 rounded-xl text-center">
+                                <div class="text-xs text-slate-400">İş Saatı</div>
+                                <div class="font-bold text-white text-sm">09:00 - 20:00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Canlı Panel (Hava, Temperatur & Doluluq) Bölməsi -->
+    <section id="live" class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Details Info -->
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold tracking-wider uppercase">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>CANLI İZLƏMƏ</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold font-display text-white">Canlı Vəziyyət Paneli</h2>
+                    <p class="text-slate-300 leading-relaxed">
+                        Bizim ağıllı sensorlarımız sayəsində siz hovuzların dərəcələrini, suyun keyfiyyətini və kompleksdəki doluluq faizini canlı olaraq buradan izləyə bilərsiniz. Hər şey sizin komfortunuz üçündür!
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-slate-200 text-sm font-medium">Bütün hovuzlarda filtrasiya sistemi aktivdir</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="p-2.5 rounded-xl bg-orange-500/10 text-orange-400">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-slate-200 text-sm font-medium">Məlumatlar hər 30 saniyədən bir yenilənir</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Metrics Grid UI -->
+                <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <!-- Metric: Aquapark Hovuzu -->
+                    <div class="glass-card p-6 rounded-3xl flex flex-col justify-between space-y-4 relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-cyan-500/5 rounded-full blur-xl"></div>
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs text-slate-400 font-bold uppercase">Aquapark Hovuzu</span>
+                            <i data-lucide="thermometer" class="text-cyan-400 w-5 h-5"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="text-4xl font-black text-white" id="temp-aquapark">25.4 °C</div>
+                            <p class="text-xs text-cyan-400 flex items-center">
+                                <i data-lucide="sparkles" class="w-3 h-3 mr-1"></i> Mükəmməl Sərinlik
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs text-slate-400">
+                            <span>Ph Keyfiyyəti</span>
+                            <span class="text-emerald-400 font-bold">7.4 (Əla)</span>
+                        </div>
+                    </div>
+
+                    <!-- Metric: VIP Infinity Pool -->
+                    <div class="glass-card p-6 rounded-3xl flex flex-col justify-between space-y-4 relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-teal-500/5 rounded-full blur-xl"></div>
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs text-slate-400 font-bold uppercase">Infinity Pool</span>
+                            <i data-lucide="thermometer" class="text-teal-400 w-5 h-5"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="text-4xl font-black text-white" id="temp-infinity">27.1 °C</div>
+                            <p class="text-xs text-teal-400 flex items-center">
+                                <i data-lucide="sun" class="w-3 h-3 mr-1"></i> İlıq & Komfortlu
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs text-slate-400">
+                            <span>Ph Keyfiyyəti</span>
+                            <span class="text-emerald-400 font-bold">7.2 (Əla)</span>
+                        </div>
+                    </div>
+
+                    <!-- Metric: Dəniz Suyu -->
+                    <div class="glass-card p-6 rounded-3xl flex flex-col justify-between space-y-4 relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-orange-500/5 rounded-full blur-xl"></div>
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs text-slate-400 font-bold uppercase">Dəniz Suyu</span>
+                            <i data-lucide="wind" class="text-orange-400 w-5 h-5"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="text-4xl font-black text-white" id="temp-sea">24.2 °C</div>
+                            <p class="text-xs text-orange-400 flex items-center">
+                                <i data-lucide="waves" class="w-3 h-3 mr-1"></i> Təbii Dalğalar
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs text-slate-400">
+                            <span>Xəzər Dənizi</span>
+                            <span class="text-slate-300 font-semibold">Təmiz Sahil</span>
+                        </div>
+                    </div>
+
+                    <!-- Metric: Kompleks Doluluq Oranı -->
+                    <div class="glass-card p-6 rounded-3xl flex flex-col justify-between space-y-4 sm:col-span-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-slate-400 font-bold uppercase">Kompleks Doluluq Nisbəti</span>
+                            <span class="text-xs text-cyan-400 flex items-center">
+                                <i data-lucide="users" class="w-3.5 h-3.5 mr-1"></i> Aktiv İnsanlar
+                            </span>
+                        </div>
+                        <div class="flex items-center space-x-6">
+                            <div class="text-4xl font-black text-white" id="occupancy-rate">42%</div>
+                            <div class="flex-1">
+                                <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-cyan-400 to-teal-400 h-full rounded-full transition-all duration-1000" id="occupancy-bar" style="width: 42%;"></div>
+                                </div>
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-2">
+                                    <span>Rahat İstirahət</span>
+                                    <span>Maksimum Sərhəd</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Hazırda mərkəzimiz olduqca genişdir, asanlıqla özünüzə şezlonq və istirahət kabanası seçə bilərsiniz.
+                        </p>
+                    </div>
+
+                    <!-- Weather Info Card -->
+                    <div class="glass-card p-6 rounded-3xl flex flex-col justify-between space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs text-slate-400 font-bold uppercase">Hava Şəraiti</span>
+                            <i data-lucide="sun" class="text-amber-400 w-5 h-5 animate-spin" style="animation-duration: 8s;"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="text-4xl font-black text-white">32°C</div>
+                            <p class="text-xs text-emerald-400">Tamamilə Günəşli</p>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs text-slate-400">
+                            <span>Külək:</span>
+                            <span>Sürət 5 m/s</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dəniz Kənarı Kafe & Restoran (Menyu & Sifariş) Bölməsi -->
+    <section id="cafe" class="py-24 bg-slate-950/40 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-display bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">Sunset Kafe & Bar</h2>
+                <p class="text-slate-400">
+                    Dəniz qırağında yerləşən kafelərimizdə ləziz yemək və soyuq kokteylləri dadın. Hətta yerinizdən qalxmadan birbaşa sifariş simulyasiyasını yoxlayın!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Cafe Menu (Interactive Filter and Selector) -->
+                <div class="lg:col-span-8 space-y-8">
+                    <!-- Filter Buttons -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterMenu('all')" id="filter-all" class="cafe-filter-btn px-5 py-2.5 rounded-xl bg-orange-500 text-white font-semibold text-sm transition-all shadow-md">Hamısı</button>
+                        <button onclick="filterMenu('cocktail')" id="filter-cocktail" class="cafe-filter-btn px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-semibold text-sm transition-all">Sərin Kokteyllər</button>
+                        <button onclick="filterMenu('pizza')" id="filter-pizza" class="cafe-filter-btn px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-semibold text-sm transition-all">Pizzalar & Fast Food</button>
+                        <button onclick="filterMenu('dessert')" id="filter-dessert" class="cafe-filter-btn px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-semibold text-sm transition-all">Desertlər & Dondurma</button>
+                    </div>
+
+                    <!-- Menu Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6" id="menu-grid">
+                        <!-- Menu Item 1: Mojito -->
+                        <div class="menu-item glass-card p-5 rounded-3xl flex flex-col justify-between space-y-4 relative group" data-category="cocktail">
+                            <div class="relative overflow-hidden rounded-2xl h-44">
+                                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80" alt="Mojito" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <span class="absolute top-3 left-3 px-3 py-1 bg-cyan-500 text-white font-bold text-xs rounded-lg">Popular</span>
+                            </div>
+                            <div class="space-y-1">
+                                <h4 class="font-bold text-white text-lg">Klassik Mojito</h4>
+                                <p class="text-slate-400 text-xs line-clamp-2">Təravətləndirici nanə, təzə laym şirəsi, ağ rom, şəkər və buzlu soda.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-2">
+                                <span class="text-orange-400 font-extrabold text-lg">8.00 AZN</span>
+                                <button onclick="addToCart('Klassik Mojito', 8.00)" class="p-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white transition-all shadow-lg shadow-orange-500/25">
+                                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Menu Item 2: Blue Lagoon -->
+                        <div class="menu-item glass-card p-5 rounded-3xl flex flex-col justify-between space-y-4 relative group" data-category="cocktail">
+                            <div class="relative overflow-hidden rounded-2xl h-44">
+                                <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=400&q=80" alt="Blue Lagoon" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <span class="absolute top-3 left-3 px-3 py-1 bg-cyan-500 text-white font-bold text-xs rounded-lg">Yay Həzzi</span>
+                            </div>
+                            <div class="space-y-1">
+                                <h4 class="font-bold text-white text-lg">Blue Lagoon</h4>
+                                <p class="text-slate-400 text-xs line-clamp-2">Mavi Kürasao, tekila və tropik meyvə qarışığı ilə soyuq yay sehridir.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-2">
+                                <span class="text-orange-400 font-extrabold text-lg">10.00 AZN</span>
+                                <button onclick="addToCart('Blue Lagoon', 10.00)" class="p-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white transition-all shadow-lg shadow-orange-500/25">
+                                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Menu Item 3: Seafood Pizza -->
+                        <div class="menu-item glass-card p-5 rounded-3xl flex flex-col justify-between space-y-4 relative group" data-category="pizza">
+                            <div class="relative overflow-hidden rounded-2xl h-44">
+                                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80" alt="Seafood Pizza" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <div class="space-y-1">
+                                <h4 class="font-bold text-white text-lg">Dəniz Məhsulları Pizzası</h4>
+                                <p class="text-slate-400 text-xs line-clamp-2">Kral krevetləri, kalmarlar, midilər, moçarella pendiri və xüsusi marinara sousu.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-2">
+                                <span class="text-orange-400 font-extrabold text-lg">18.00 AZN</span>
+                                <button onclick="addToCart('Dəniz Məhsulları Pizzası', 18.00)" class="p-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white transition-all shadow-lg shadow-orange-500/25">
+                                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Menu Item 4: Sunset Burger -->
+                        <div class="menu-item glass-card p-5 rounded-3xl flex flex-col justify-between space-y-4 relative group" data-category="pizza">
+                            <div class="relative overflow-hidden rounded-2xl h-44">
+                                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80" alt="Burger" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <div class="space-y-1">
+                                <h4 class="font-bold text-white text-lg">Sunset Double Burger</h4>
+                                <p class="text-slate-400 text-xs line-clamp-2">Premium mal əti, eridilmiş çedder, karamelizə olunmuş soğan və kartof fri ilə birlikdə.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-2">
+                                <span class="text-orange-400 font-extrabold text-lg">14.00 AZN</span>
+                                <button onclick="addToCart('Sunset Double Burger', 14.00)" class="p-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white transition-all shadow-lg shadow-orange-500/25">
+                                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Menu Item 5: Tropical Fruit Plate -->
+                        <div class="menu-item glass-card p-5 rounded-3xl flex flex-col justify-between space-y-4 relative group" data-category="dessert">
+                            <div class="relative overflow-hidden rounded-2xl h-44">
+                                <img src="https://images.unsplash.com/photo-1519996529931-28324d5a630e?auto=format&fit=crop&w=400&q=80" alt="Fruit" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <div class="space-y-1">
+                                <h4 class="font-bold text-white text-lg">Tropik Meyvə Boşqabı</h4>
+                                <p class="text-slate-400 text-xs line-clamp-2">Təzə dilimlənmiş mango, ananas, qarpız, qovun, çiyələk və unikal şərbət.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-2">
+                                <span class="text-orange-400 font-extrabold text-lg">12.00 AZN</span>
+                                <button onclick="addToCart('Tropik Meyvə Boşqabı', 12.00)" class="p-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white transition-all shadow-lg shadow-orange-500/25">
+                                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Menu Item 6: Waffle & Ice Cream -->
+                        <div class="menu-item glass-card p-5 rounded-3xl flex flex-col justify-between space-y-4 relative group" data-category="dessert">
+                            <div class="relative overflow-hidden rounded-2xl h-44">
+                                <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=400&q=80" alt="Waffle" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <div class="space-y-1">
+                                <h4 class="font-bold text-white text-lg">Belçika Vafli & Dondurma</h4>
+                                <p class="text-slate-400 text-xs line-clamp-2">Sıcaq Belçika vafli, üzərində vanilli dondurma topu və bol şokolad sousu.</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-2">
+                                <span class="text-orange-400 font-extrabold text-lg">9.50 AZN</span>
+                                <button onclick="addToCart('Belçika Vafli & Dondurma', 9.50)" class="p-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white transition-all shadow-lg shadow-orange-500/25">
+                                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Virtual Cart Order Panel -->
+                <div class="lg:col-span-4">
+                    <div class="glass-card p-6 rounded-3xl sticky top-28 space-y-6">
+                        <div class="flex items-center space-x-2 text-orange-400">
+                            <i data-lucide="receipt" class="w-6 h-6"></i>
+                            <h3 class="text-xl font-bold text-white">Virtual Sifarişiniz</h3>
+                        </div>
+
+                        <!-- Cart Items Container -->
+                        <div id="cart-items" class="space-y-4 max-h-64 overflow-y-auto pr-2">
+                            <!-- Empty State -->
+                            <div id="empty-cart-state" class="text-center py-8 text-slate-500">
+                                <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-2 opacity-50"></i>
+                                <p class="text-sm">Səbətiniz boşdur. Menyudan təamlar seçərək əlavə edin!</p>
+                            </div>
+                        </div>
+
+                        <!-- Pricing Summary -->
+                        <div class="border-t border-white/10 pt-4 space-y-2">
+                            <div class="flex justify-between text-sm text-slate-400">
+                                <span>Cəmi</span>
+                                <span id="cart-subtotal">0.00 AZN</span>
+                            </div>
+                            <div class="flex justify-between text-sm text-slate-400">
+                                <span>Xidmət haqqı (10%)</span>
+                                <span id="cart-service">0.00 AZN</span>
+                            </div>
+                            <div class="flex justify-between text-lg font-bold text-white pt-2 border-t border-white/5">
+                                <span>Yekun Ödəniş</span>
+                                <span id="cart-total" class="text-orange-400">0.00 AZN</span>
+                            </div>
+                        </div>
+
+                        <!-- Order Action Button -->
+                        <button onclick="submitOrderSim()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-white font-bold text-center transition-all shadow-lg shadow-orange-500/20">
+                            Sifarişi Tamamla
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bilet Alışı & Rezervasiya Bölməsi -->
+    <section id="tickets" class="py-24 relative overflow-hidden">
+        <!-- Decoration light spheres -->
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-teal-500/10 rounded-full blur-[120px]"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold tracking-widest uppercase">REZERVASİYA</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-display text-white">Biletinizi Onlayn Əldə Edin</h2>
+                <p class="text-slate-400">
+                    Öncədən sifariş edərək növbədə gözləmədən birbaşa keçid qazanın. Həmçinin onlayn biletlərdə xüsusi endirimlər mövcuddur!
+                </p>
+            </div>
+
+            <!-- Booking Interactive Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+                <!-- Ticket Options / Inputs Form -->
+                <div class="lg:col-span-7 glass-card p-8 rounded-3xl space-y-6">
+                    <h3 class="text-2xl font-bold text-white mb-2 flex items-center space-x-2">
+                        <i data-lucide="ticket" class="text-cyan-400 w-6 h-6"></i>
+                        <span>Parametrləri Seçin</span>
+                    </h3>
+
+                    <!-- Step 1: Package selection -->
+                    <div class="space-y-3">
+                        <label class="block text-sm font-semibold text-slate-300">İstirahət Paketi:</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <!-- Standart -->
+                            <label class="relative block cursor-pointer group">
+                                <input type="radio" name="ticket-package" value="standart" checked class="peer sr-only" onchange="calculateTicketPrice()">
+                                <div class="p-4 rounded-2xl border bg-white/5 border-white/5 hover:border-white/10 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/5 transition-all text-center space-y-1">
+                                    <div class="font-bold text-white text-base">Standart</div>
+                                    <div class="text-slate-400 text-xs">Hovuzlar + Sürüşmələr</div>
+                                    <div class="text-cyan-400 font-extrabold pt-2">25 AZN / gün</div>
+                                </div>
+                            </label>
+
+                            <!-- VIP Premium -->
+                            <label class="relative block cursor-pointer group">
+                                <input type="radio" name="ticket-package" value="vip" class="peer sr-only" onchange="calculateTicketPrice()">
+                                <div class="p-4 rounded-2xl border bg-white/5 border-white/5 hover:border-white/10 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/5 transition-all text-center space-y-1">
+                                    <div class="font-bold text-white text-base">VIP Premium</div>
+                                    <div class="text-slate-400 text-xs">Infinity Pool + Kabana</div>
+                                    <div class="text-cyan-400 font-extrabold pt-2">60 AZN / gün</div>
+                                </div>
+                            </label>
+
+                            <!-- Ailəvi AURA -->
+                            <label class="relative block cursor-pointer group">
+                                <input type="radio" name="ticket-package" value="family" class="peer sr-only" onchange="calculateTicketPrice()">
+                                <div class="p-4 rounded-2xl border bg-white/5 border-white/5 hover:border-white/10 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/5 transition-all text-center space-y-1">
+                                    <div class="font-bold text-white text-base">Ailəvi AURA</div>
+                                    <div class="text-slate-400 text-xs">4 Nəfərlik Xüsusi</div>
+                                    <div class="text-cyan-400 font-extrabold pt-2">80 AZN / gün</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Counters for people -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Adult Count -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-slate-300">Böyük (12+ yaş):</label>
+                            <div class="flex items-center space-x-3 bg-slate-900/60 p-2.5 rounded-2xl border border-white/5">
+                                <button onclick="changeCounter('adult', -1)" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 text-white flex items-center justify-center transition-all">
+                                    <i data-lucide="minus" class="w-4 h-4"></i>
+                                </button>
+                                <span id="count-adult" class="flex-1 text-center font-bold text-lg text-white">1</span>
+                                <button onclick="changeCounter('adult', 1)" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 text-white flex items-center justify-center transition-all">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Child Count -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-slate-300">Uşaq (6-12 yaş - 50% endirim):</label>
+                            <div class="flex items-center space-x-3 bg-slate-900/60 p-2.5 rounded-2xl border border-white/5">
+                                <button onclick="changeCounter('child', -1)" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 text-white flex items-center justify-center transition-all">
+                                    <i data-lucide="minus" class="w-4 h-4"></i>
+                                </button>
+                                <span id="count-child" class="flex-1 text-center font-bold text-lg text-white">0</span>
+                                <button onclick="changeCounter('child', 1)" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 text-white flex items-center justify-center transition-all">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Date & Details -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-slate-300">Gəliş Tarixi:</label>
+                            <input type="date" id="ticket-date" onchange="calculateTicketPrice()" class="w-full bg-slate-900/60 text-white p-3.5 rounded-2xl border border-white/5 focus:outline-none focus:border-cyan-500 transition-all">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-slate-300">Əlavə Seçim:</label>
+                            <div class="flex items-center h-[52px] bg-slate-900/60 p-4 rounded-2xl border border-white/5">
+                                <input type="checkbox" id="add-lunch" onchange="calculateTicketPrice()" class="w-5 h-5 accent-cyan-500 rounded bg-slate-800 border-none mr-3">
+                                <label for="add-lunch" class="text-sm text-slate-300 cursor-pointer">Nahar Yeməyi (+15 AZN)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Fields -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-slate-300">Ad Soyadınız:</label>
+                            <input type="text" id="cust-name" placeholder="Məs. Əli Məmmədov" class="w-full bg-slate-900/60 text-white p-3.5 rounded-2xl border border-white/5 focus:outline-none focus:border-cyan-500 transition-all">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-slate-300">Telefon Nömrəniz:</label>
+                            <input type="tel" id="cust-phone" placeholder="+994 (50) 000-00-00" class="w-full bg-slate-900/60 text-white p-3.5 rounded-2xl border border-white/5 focus:outline-none focus:border-cyan-500 transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Dynamic Ticket Invoice Display -->
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div class="p-8 rounded-3xl bg-gradient-to-tr from-cyan-950/40 to-slate-900/40 border border-cyan-500/20 flex flex-col justify-between h-full space-y-6">
+                        <!-- Invoice Header -->
+                        <div class="flex justify-between items-start">
+                            <div class="space-y-1">
+                                <h4 class="text-xs uppercase tracking-widest text-cyan-400 font-bold">Onlayn Qəbz</h4>
+                                <h3 class="text-2xl font-black text-white font-display">AURA TICKET</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400">
+                                <i data-lucide="qr-code" class="w-8 h-8"></i>
+                            </div>
+                        </div>
+
+                        <!-- Ticket details preview -->
+                        <div class="space-y-4 py-6 border-y border-white/10">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-400">Paket növü:</span>
+                                <span id="preview-package" class="text-white font-bold">Standart</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-400">Ziyarətçilər:</span>
+                                <span id="preview-visitors" class="text-white font-medium">1 Böyük, 0 Uşaq</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-400">Ziyarət tarixi:</span>
+                                <span id="preview-date" class="text-white font-medium">Bu gün</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-400">Əlavə nahar:</span>
+                                <span id="preview-lunch" class="text-white font-medium">Xeyr</span>
+                            </div>
+                        </div>
+
+                        <!-- Ticket price -->
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300 font-medium">Ödəniləcək Cəmi:</span>
+                            <span id="ticket-total-price" class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-400">25.00 AZN</span>
+                        </div>
+
+                        <!-- Purchase Button -->
+                        <button onclick="purchaseTicketSim()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-white font-bold text-center text-lg transition-all shadow-xl shadow-cyan-500/25">
+                            Biletləri Al (Simulyasiya)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Müştəri Rəyləri Bölməsi -->
+    <section class="py-24 bg-slate-950/20 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-display text-white">Ziyarətçilərimizin Səsi</h2>
+                <p class="text-slate-400">
+                    AURA-da unudulmaz anlar yaşamış müştərilərimizin rəylərini oxuyun.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="glass-card p-6 rounded-3xl flex flex-col justify-between space-y-6">
+                    <p class="text-slate-300 text-sm italic leading-relaxed">
+                        "Uşaqlarla birlikdə super istirahət etdik! Aquapark çox təhlükəsizdir, xilasedicilər olduqca diqqətlidir. Gələn həftə mütləq təkrar gələcəyik!"
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-full overflow-hidden bg-slate-700">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Müştəri" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Leyla R.</h4>
+                            <p class="text-xs text-slate-400">Ailəvi istirahətçi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="glass-card p-6 rounded-3xl flex flex-col justify-between space-y-6">
+                    <p class="text-slate-300 text-sm italic leading-relaxed">
+                        "Infinity pool inanılmaz dərəcədə gözəldir, dəniz kənarında kokteyl içmək isə tam fərqli bir dünya. Qiymətlər xidmət səviyyəsinə görə tamamilə adekvatdır."
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-full overflow-hidden bg-slate-700">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Müştəri" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Orxan M.</h4>
+                            <p class="text-xs text-slate-400">Gənc bloqer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="glass-card p-6 rounded-3xl flex flex-col justify-between space-y-6">
+                    <p class="text-slate-300 text-sm italic leading-relaxed">
+                        "Həm fast food menyuları dadlıdır, həm də canlı idman məlumatlarını göstərən daxili sistemləri çox kreativdir. Hər şey yüksək texnologiya ilə idarə olunur."
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-full overflow-hidden bg-slate-700">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Müştəri" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Səbinə T.</h4>
+                            <p class="text-xs text-slate-400">Daimi müştəri</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Əlaqə & Detallar) -->
+    <footer class="bg-slate-950 border-t border-white/5 pt-16 pb-8 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <!-- Brand Column -->
+            <div class="space-y-4">
+                <a href="#" class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-400 to-orange-400 flex items-center justify-center">
+                        <i data-lucide="waves" class="text-white w-5 h-5"></i>
+                    </div>
+                    <span class="text-xl font-extrabold font-display bg-gradient-to-r from-cyan-400 to-orange-400 bg-clip-text text-transparent">AURA</span>
+                </a>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Xəzər sahillərində yerləşən ən son texnologiya və sonsuz əyləncə təqdim edən yeganə yay əyləncə kompleksi.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="space-y-4">
+                <h4 class="text-white font-bold text-base">Sürətli Keçid</h4>
+                <div class="flex flex-col space-y-2 text-sm text-slate-400">
+                    <a href="#about" class="hover:text-cyan-400 transition-colors">Kompleksimiz</a>
+                    <a href="#map" class="hover:text-cyan-400 transition-colors">İnteraktiv Zona Xəritəsi</a>
+                    <a href="#live" class="hover:text-cyan-400 transition-colors">Canlı Hava & Hovuz</a>
+                    <a href="#cafe" class="hover:text-cyan-400 transition-colors">Sunset Kafe Menyu</a>
+                </div>
+            </div>
+
+            <!-- Business hours -->
+            <div class="space-y-4">
+                <h4 class="text-white font-bold text-base">İş Saatları</h4>
+                <div class="flex flex-col space-y-2 text-sm text-slate-400">
+                    <div class="flex justify-between">
+                        <span>Hər gün:</span>
+                        <span class="text-white font-semibold">09:00 - 22:00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Sunset Kafe:</span>
+                        <span class="text-white font-semibold">10:00 - 02:00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Su Sürüşmələri:</span>
+                        <span class="text-white font-semibold">09:00 - 20:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contacts -->
+            <div class="space-y-4">
+                <h4 class="text-white font-bold text-base">Əlaqə məlumatları</h4>
+                <div class="flex flex-col space-y-2 text-sm text-slate-400">
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i>
+                        <span>Bakı, Mərdəkan Sahil yolu</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-cyan-400"></i>
+                        <span>+994 (12) 555-44-33</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i>
+                        <span>info@aura-resort.az</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <span>&copy; 2026 AURA Summer Resort & Aquapark. Bütün hüquqlar qorunur.</span>
+            <div class="flex space-x-4">
+                <a href="#" class="hover:text-slate-300">İstifadə Şərtləri</a>
+                <a href="#" class="hover:text-slate-300">Gizlilik Siyasəti</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Custom Alert Toast Modal (Replaces unsafe javascript alert) -->
+    <div id="custom-toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 ease-out pointer-events-none">
+        <div class="glass-card-dark p-4 rounded-2xl border border-cyan-500/30 flex items-center space-x-3 shadow-2xl max-w-sm">
+            <div id="toast-icon-bg" class="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                <i data-lucide="info" id="toast-icon" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-white text-sm" id="toast-title">Uğurlu Əməliyyat</h4>
+                <p class="text-xs text-slate-300" id="toast-message">Detallar qeydə alındı.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JS Core Controller & Interactive State Engine -->
+    <script>
+        // Initiate Lucide Icons on Render
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Hero slider items
+        const heroSlides = [
+            {
+                image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
+                title: 'VIP Infinity Pool',
+                desc: 'Dənizlə birləşən möhtəşəm sonsuzluq hovuzu'
+            },
+            {
+                image: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80',
+                title: 'Sunset Kafe Bar',
+                desc: 'Ləzzətli içkilərlə gün batımı həzzi'
+            },
+            {
+                image: 'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=800&q=80',
+                title: 'Crazy Aquapark Slides',
+                desc: 'Adrenalin və sürət sevənlərin əsl məkanı'
+            }
+        ];
+        let currentHeroSlide = 0;
+
+        function updateHeroSlide() {
+            const imgEl = document.getElementById('heroImage');
+            const titleEl = document.getElementById('heroSlideTitle');
+            const descEl = document.getElementById('heroSlideDesc');
+
+            // Fade effect
+            imgEl.style.opacity = 0.3;
+            setTimeout(() => {
+                imgEl.src = heroSlides[currentHeroSlide].image;
+                titleEl.textContent = heroSlides[currentHeroSlide].title;
+                descEl.textContent = heroSlides[currentHeroSlide].desc;
+                imgEl.style.opacity = 1;
+            }, 300);
+        }
+
+        function prevHeroSlide() {
+            currentHeroSlide = (currentHeroSlide - 1 + heroSlides.length) % heroSlides.length;
+            updateHeroSlide();
+        }
+
+        function nextHeroSlide() {
+            currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
+            updateHeroSlide();
+        }
+
+        // Auto transition hero slide
+        setInterval(nextHeroSlide, 8000);
+
+
+        // Interactive Resort Map Logic
+        const zoneData = {
+            aquapark: {
+                badge: 'Nəhəng Aquapark',
+                title: 'Crazy Slides & Uşaq Aləmi',
+                desc: 'Adrenalin sevərlər üçün "Kamikaze" və "Tornado" sürüşmələri, həmçinin uşaqlar üçün mini dəniz qəsri.',
+                capacity: '1200 nəfər'
+            },
+            pools: {
+                badge: 'Sonsuzluq Hovuzu',
+                title: 'VIP Infinity Pool & Dj Party',
+                desc: 'Dənizlə vəhdət təşkil edən, həftəsonları canlı DJ ifaları olan ən məşhur istirahət zonasımız.',
+                capacity: '500 nəfər'
+            },
+            cafe: {
+                badge: 'Qastronomiya',
+                title: 'Sunset Kafe & Lounge',
+                desc: 'Dəniz kənarında təzə dəniz məhsulları pizzaları, soyuq tropik kokteyllər və klassik dondurmalar təqdim edən məkan.',
+                capacity: '300 nəfər'
+            },
+            beach: {
+                badge: 'Aktiv Çimərlik',
+                title: 'Qızıl Qum Sahili & Jetski',
+                desc: 'Flyboard, Jet ski kiralama, çimərlik voleybolu yarışları və ultra komfortlu şəxsi kabanalar olan qum sahəsi.',
+                capacity: '1500 nəfər'
+            }
+        };
+
+        function selectZone(zoneKey) {
+            // Update Text Details
+            document.getElementById('mapZoneBadge').textContent = zoneData[zoneKey].badge;
+            document.getElementById('mapZoneTitle').textContent = zoneData[zoneKey].title;
+            document.getElementById('mapZoneDesc').textContent = zoneData[zoneKey].desc;
+            document.getElementById('mapZoneCapacity').textContent = zoneData[zoneKey].capacity;
+
+            // Update active state in sidebar buttons
+            document.querySelectorAll('.zone-btn').forEach(btn => {
+                btn.className = "zone-btn w-full flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 bg-white/5 border-white/5 hover:border-white/10 text-slate-300";
+            });
+
+            const activeBtn = document.getElementById(`btn-${zoneKey}`);
+            if (activeBtn) {
+                activeBtn.className = `zone-btn w-full flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 bg-gradient-to-r from-cyan-500/10 to-transparent border-cyan-500/30 text-white`;
+            }
+
+            // Highlight Map Hotspots
+            document.querySelectorAll('[id^="hotspot-"]').forEach(el => {
+                el.classList.remove('scale-110');
+            });
+            const activeHotspot = document.getElementById(`hotspot-${zoneKey}`);
+            if (activeHotspot) {
+                activeHotspot.classList.add('scale-110');
+            }
+        }
+
+
+        // Live Sensors Simulator
+        function randomizeDashboard() {
+            // Slight variation of pool temperatures
+            const tempAquapark = (25 + Math.random() * 0.8).toFixed(1);
+            const tempInfinity = (26.8 + Math.random() * 0.6).toFixed(1);
+            const tempSea = (23.8 + Math.random() * 0.7).toFixed(1);
+
+            document.getElementById('temp-aquapark').textContent = `${tempAquapark} °C`;
+            document.getElementById('temp-infinity').textContent = `${tempInfinity} °C`;
+            document.getElementById('temp-sea').textContent = `${tempSea} °C`;
+
+            // Fluctuations in complex occupancy
+            const occupancy = Math.floor(40 + Math.random() * 15);
+            document.getElementById('occupancy-rate').textContent = `${occupancy}%`;
+            document.getElementById('occupancy-bar').style.width = `${occupancy}%`;
+        }
+        setInterval(randomizeDashboard, 5000);
+
+
+        // Interactive Cafe Menu Filtering & Virtual Shopping Cart
+        function filterMenu(category) {
+            // Update filter buttons
+            document.querySelectorAll('.cafe-filter-btn').forEach(btn => {
+                btn.className = "cafe-filter-btn px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-semibold text-sm transition-all";
+            });
+            const activeBtn = document.getElementById(`filter-${category}`);
+            if (activeBtn) {
+                activeBtn.className = "cafe-filter-btn px-5 py-2.5 rounded-xl bg-orange-500 text-white font-semibold text-sm transition-all shadow-md";
+            }
+
+            // Filter items
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Cart State
+        let cart = [];
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            updateCartUI();
+            showToast('Səbətə Əlavə Edildi', `${name} virtual səbətinizə əlavə olundu!`, 'shopping-cart', 'orange');
+        }
+
+        function changeCartQuantity(name, val) {
+            const item = cart.find(item => item.name === name);
+            if (item) {
+                item.quantity += val;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.name !== name);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div id="empty-cart-state" class="text-center py-8 text-slate-500">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-2 opacity-50"></i>
+                        <p class="text-sm">Səbətiniz boşdur. Menyudan təamlar seçərək əlavə edin!</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                document.getElementById('cart-subtotal').textContent = '0.00 AZN';
+                document.getElementById('cart-service').textContent = '0.00 AZN';
+                document.getElementById('cart-total').textContent = '0.00 AZN';
+                return;
+            }
+
+            let subtotal = 0;
+            cart.forEach(item => {
+                const itemCost = item.price * item.quantity;
+                subtotal += itemCost;
+
+                const el = document.createElement('div');
+                el.className = "flex justify-between items-center bg-slate-900/40 p-3 rounded-2xl border border-white/5";
+                el.innerHTML = `
+                    <div class="space-y-1">
+                        <div class="font-bold text-white text-sm">${item.name}</div>
+                        <div class="text-xs text-orange-400">${item.price.toFixed(2)} AZN</div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="changeCartQuantity('${item.name}', -1)" class="w-7 h-7 bg-white/5 rounded-lg flex items-center justify-center text-white hover:bg-white/10">
+                            -
+                        </button>
+                        <span class="text-sm font-bold text-white w-6 text-center">${item.quantity}</span>
+                        <button onclick="changeCartQuantity('${item.name}', 1)" class="w-7 h-7 bg-white/5 rounded-lg flex items-center justify-center text-white hover:bg-white/10">
+                            +
+                        </button>
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+
+            const serviceFee = subtotal * 0.1;
+            const total = subtotal + serviceFee;
+
+            document.getElementById('cart-subtotal').textContent = `${subtotal.toFixed(2)} AZN`;
+            document.getElementById('cart-service').textContent = `${serviceFee.toFixed(2)} AZN`;
+            document.getElementById('cart-total').textContent = `${total.toFixed(2)} AZN`;
+        }
+
+        function submitOrderSim() {
+            if (cart.length === 0) {
+                showToast('Diqqət', 'Zəhmət olmasa əvvəlcə menyudan nələrsə əlavə edin.', 'alert-circle', 'red');
+                return;
+            }
+            showToast('Virtual Sifariş Alındı!', 'Təbrik edirik! Sifarişiniz Sunset Kafeyə göndərildi. Hazır olduqda sizə bildiriş gələcək!', 'check-circle', 'emerald');
+            cart = [];
+            updateCartUI();
+        }
+
+
+        // Smart Booking Calculator & Logic
+        const packageRates = {
+            standart: 25,
+            vip: 60,
+            family: 80
+        };
+
+        let counters = {
+            adult: 1,
+            child: 0
+        };
+
+        // Set Default Date as Today
+        document.getElementById('ticket-date').valueAsDate = new Date();
+
+        function changeCounter(type, change) {
+            counters[type] = Math.max(0, counters[type] + change);
+            if (counters.adult < 1 && type === 'adult') {
+                counters.adult = 1; // At least one adult is required
+            }
+            document.getElementById(`count-${type}`).textContent = counters[type];
+            calculateTicketPrice();
+        }
+
+        function calculateTicketPrice() {
+            const selectedPackage = document.querySelector('input[name="ticket-package"]:checked').value;
+            const hasLunch = document.getElementById('add-lunch').checked;
+            const dateInput = document.getElementById('ticket-date').value;
+
+            // Base rate per person based on package
+            let rate = packageRates[selectedPackage];
+            let total = 0;
+
+            if (selectedPackage === 'family') {
+                // Family package covers up to 4 people inherently (flat rate)
+                total = rate;
+                // Extra people cost extra
+                const totalPeople = counters.adult + counters.child;
+                if (totalPeople > 4) {
+                    const extra = totalPeople - 4;
+                    total += extra * 15; // 15 AZN for each extra person in family package
+                }
+            } else {
+                // Standard & VIP pricing
+                const adultCost = counters.adult * rate;
+                const childCost = counters.child * (rate * 0.5); // Children get 50% discount
+                total = adultCost + childCost;
+            }
+
+            // Lunch addon
+            if (hasLunch) {
+                const totalPeople = counters.adult + counters.child;
+                total += totalPeople * 15; // 15 AZN per person
+            }
+
+            // Update UI preview details
+            const packageNames = { standart: 'Standart Paket', vip: 'VIP Premium', family: 'Ailəvi AURA' };
+            document.getElementById('preview-package').textContent = packageNames[selectedPackage];
+            document.getElementById('preview-visitors').textContent = `${counters.adult} Böyük, ${counters.child} Uşaq`;
+            document.getElementById('preview-date').textContent = dateInput ? dateInput : 'Seçilməyib';
+            document.getElementById('preview-lunch').textContent = hasLunch ? 'Bəli (+15 AZN/nəfər)' : 'Xeyr';
+            document.getElementById('ticket-total-price').textContent = `${total.toFixed(2)} AZN`;
+        }
+
+        function purchaseTicketSim() {
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+
+            if (!name || !phone) {
+                showToast('Diqqət', 'Zəhmət olmasa Ad və Telefon nömrənizi daxil edin.', 'alert-circle', 'red');
+                return;
+            }
+
+            showToast('Bilet Satın Alındı!', `Hörmətli ${name}, biletiniz uğurla rezerv edildi! SMS qəbz nömrənizə göndərildi.`, 'check-circle', 'emerald');
+            
+            // Reset fields
+            document.getElementById('cust-name').value = '';
+            document.getElementById('cust-phone').value = '';
+            document.getElementById('add-lunch').checked = false;
+            counters.adult = 1;
+            counters.child = 0;
+            document.getElementById('count-adult').textContent = 1;
+            document.getElementById('count-child').textContent = 0;
+            calculateTicketPrice();
+        }
+
+        // Custom Toast System
+        function showToast(title, msg, icon = 'info', colorTheme = 'cyan') {
+            const toast = document.getElementById('custom-toast');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            const iconBg = document.getElementById('toast-icon-bg');
+
+            // Set content
+            toastTitle.textContent = title;
+            toastMsg.textContent = msg;
+            toastIcon.setAttribute('data-lucide', icon);
+            lucide.createIcons();
+
+            // Set color theme
+            if (colorTheme === 'orange') {
+                iconBg.className = "w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center text-orange-400";
+                toast.querySelector('.glass-card-dark').style.borderColor = 'rgba(249, 115, 22, 0.4)';
+            } else if (colorTheme === 'emerald') {
+                iconBg.className = "w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400";
+                toast.querySelector('.glass-card-dark').style.borderColor = 'rgba(16, 185, 129, 0.4)';
+            } else if (colorTheme === 'red') {
+                iconBg.className = "w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center text-red-400";
+                toast.querySelector('.glass-card-dark').style.borderColor = 'rgba(239, 68, 68, 0.4)';
+            } else {
+                iconBg.className = "w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400";
+                toast.querySelector('.glass-card-dark').style.borderColor = 'rgba(6, 182, 212, 0.4)';
+            }
+
+            // Animate In
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            // Animate Out after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 4000);
+        }
+
+        // Initialize elements calculation on start
+        window.onload = function() {
+            calculateTicketPrice();
+            randomizeDashboard();
+        }
+    </script>
+</body>
+</html>
